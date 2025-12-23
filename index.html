@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en" class="">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Chithi Plus</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class', // Enable class-based dark mode
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              display: ['"Outfit"', 'sans-serif'],
+            },
+            colors: {
+              background: 'rgb(var(--bg-background) / <alpha-value>)',
+              surface: 'rgb(var(--bg-surface) / <alpha-value>)',
+              surfaceHighlight: 'rgb(var(--bg-surface-highlight) / <alpha-value>)',
+              border: 'rgb(var(--border-color) / <alpha-value>)',
+              textMain: 'rgb(var(--text-main) / <alpha-value>)',
+              textMuted: 'rgb(var(--text-muted) / <alpha-value>)',
+              primary: { 400: 'rgb(var(--primary-400) / <alpha-value>)', 500: 'rgb(var(--primary-500) / <alpha-value>)', 600: 'rgb(var(--primary-600) / <alpha-value>)', }
+            },
+            boxShadow: {
+              'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+              'pop': '0 20px 40px -5px rgba(0, 0, 0, 0.15), 0 10px 15px -3px rgba(0, 0, 0, 0.05)',
+            }
+          },
+        },
+      }
+    </script>
+
+    <style>
+      html, body, #root { height: 100%; }
+      :root {
+        --bg-background: 240 238 232; --bg-surface: 255 255 255; --bg-surface-highlight: 247 245 240; 
+        --border-color: 229 226 217; --text-main: 45 42 38; --text-muted: 120 115 105;    
+        --primary-400: 167 139 250; --primary-500: 139 92 246; --primary-600: 124 58 237;  
+      }
+      html.dark {
+        --bg-background: 9 9 11; --bg-surface: 24 24 27; --bg-surface-highlight: 39 39 42; 
+        --border-color: 39 39 42; --text-main: 250 250 250; --text-muted: 161 161 170;    
+      }
+      html[data-theme='rosie'] {
+        --bg-background: 255 241 242; --bg-surface: 255 255 255; --bg-surface-highlight: 255 228 230; 
+        --border-color: 253 164 175; --text-main: 136 19 55; --text-muted: 190 18 6;      
+        --primary-400: 251 113 133; --primary-500: 244 63 94; --primary-600: 225 29 72;
+      }
+      html[data-theme='leaf'] {
+        --bg-background: 240 253 244; --bg-surface: 255 255 255; --bg-surface-highlight: 220 252 231;
+        --border-color: 134 239 172; --text-main: 21 101 52; --text-muted: 22 163 74;
+        --primary-400: 74 222 128; --primary-500: 34 197 94; --primary-600: 22 163 74;
+      }
+      .hide-scrollbar::-webkit-scrollbar { display: none; }
+      .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      @keyframes fade-in { 0% { opacity: 0; } 100% { opacity: 1; } }
+      .animate-fade-in { animation: fade-in 0.3s ease-out; }
+      @keyframes pop { 0% { transform: scale(0.9); opacity: 0; } 70% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+      .animate-pop { animation: pop 0.3s cubic-bezier(0.25, 1, 0.5, 1); }
+      @keyframes slide-up { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+      .animate-slide-up { animation: slide-up 0.3s ease-out; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "date-fns": "https://esm.sh/date-fns@^4.1.0",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/client": "https://esm.sh/react-dom@^19.2.3/client",
+    "react-dom": "https://esm.sh/react-dom@^19.2.3",
+    "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+    "firebase/auth": "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
+    "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "firebase/": "https://esm.sh/firebase@^12.7.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-background">
+    <div id="portal-root"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
